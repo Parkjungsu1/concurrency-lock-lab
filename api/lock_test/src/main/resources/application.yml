@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/test
+    username: root
+    password: 1234
+    hikari:
+      maximum-pool-size: 32        # 테스트 스레드 수와 맞춤
+  jpa:
+    hibernate:
+      ddl-auto: create             # 실습용. 실행할 때마다 테이블 새로 생성
+    properties:
+      hibernate:
+        format_sql: true
+        # MySQL 5.7 은 'FOR UPDATE OF 별칭' 미지원 → 버전 5.7 고정해 평범한 FOR UPDATE 생성
+        dialect: com.server.lock_test.config.MySQL57Dialect
+    show-sql: true
